@@ -22,59 +22,137 @@
 <body>
   <main class="container">
     <header class="header">
-      <h1>JVP DMC</h1>
+      <h1>Gallery</h1>
+      <p class="counter" id="counter">1 / 7</p>
     </header>
 
-    <section class="gallery" aria-label="Image gallery">
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/1.png" alt="1" loading="lazy" />
+    <section class="slider" aria-label="Image slider">
+      <div class="slider-viewport">
+        <div class="slider-track" id="sliderTrack">
+          <figure class="slide">
+            <img src="img/1.png" alt="1" />
+            <figcaption class="caption">1.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/2.png" alt="2" />
+            <figcaption class="caption">2.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/3.png" alt="3" />
+            <figcaption class="caption">3.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/kheang.png" alt="Kheang" />
+            <figcaption class="caption">kheang.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/kheang2.png" alt="Kheang 2" />
+            <figcaption class="caption">kheang2.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/piseth.png" alt="Piseth" />
+            <figcaption class="caption">piseth.png</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/piseth2.png" alt="Piseth 2" />
+            <figcaption class="caption">piseth2.png</figcaption>
+          </figure>
         </div>
-        <figcaption class="caption">1.png</figcaption>
-      </figure>
 
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/2.png" alt="2" loading="lazy" />
-        </div>
-        <figcaption class="caption">2.png</figcaption>
-      </figure>
+        <button class="nav-btn prev" id="prevBtn" aria-label="Previous image">&#10094;</button>
+        <button class="nav-btn next" id="nextBtn" aria-label="Next image">&#10095;</button>
+      </div>
 
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/3.png" alt="3" loading="lazy" />
-        </div>
-        <figcaption class="caption">3.png</figcaption>
-      </figure>
-
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/kheang.png" alt="Kheang" loading="lazy" />
-        </div>
-        <figcaption class="caption">kheang.png</figcaption>
-      </figure>
-
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/kheang2.png" alt="Kheang 2" loading="lazy" />
-        </div>
-        <figcaption class="caption">kheang2.png</figcaption>
-      </figure>
-
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/piseth.png" alt="Piseth" loading="lazy" />
-        </div>
-        <figcaption class="caption">piseth.png</figcaption>
-      </figure>
-
-      <figure class="card">
-        <div class="image-wrap">
-          <img src="img/piseth2.png" alt="Piseth 2" loading="lazy" />
-        </div>
-        <figcaption class="caption">piseth2.png</figcaption>
-      </figure>
+      <div class="dots" id="dots" aria-label="Slide pagination"></div>
     </section>
   </main>
+
+  <script>
+    const track = document.getElementById("sliderTrack");
+    const slides = Array.from(track.children);
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("dots");
+    const counter = document.getElementById("counter");
+    const slider = document.querySelector(".slider");
+
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+    let touchStartX = 0;
+
+    // Create pagination dots
+    const dots = slides.map((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Go to image ${idx + 1}`);
+      dot.addEventListener("click", () => {
+        goToSlide(idx);
+        restartAutoPlay();
+      });
+      dotsContainer.appendChild(dot);
+      return dot;
+    });
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = setInterval(() => goToSlide(currentIndex + 1), 4000);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function restartAutoPlay() {
+      startAutoPlay();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentIndex - 1);
+      restartAutoPlay();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentIndex + 1);
+      restartAutoPlay();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        goToSlide(currentIndex - 1);
+        restartAutoPlay();
+      } else if (e.key === "ArrowRight") {
+        goToSlide(currentIndex + 1);
+        restartAutoPlay();
+      }
+    });
+
+    slider.addEventListener("mouseenter", stopAutoPlay);
+    slider.addEventListener("mouseleave", startAutoPlay);
+
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.touches[0].clientX;
+      stopAutoPlay();
+    }, { passive: true });
+
+    track.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        goToSlide(diff > 0 ? currentIndex - 1 : currentIndex + 1);
+      }
+      startAutoPlay();
+    }, { passive: true });
+
+    startAutoPlay();
+  </script>
 </body>
 </html>
