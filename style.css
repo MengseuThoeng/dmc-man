@@ -7,12 +7,13 @@
 }
 
 :root {
-  --bg: #0f1115;
-  --surface: #181b22;
-  --border: #262b36;
-  --text: #f3f4f6;
-  --muted: #9ca3af;
-  --accent: #ffffff;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --image-bg: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0f172a;
 }
 
 body {
@@ -62,7 +63,7 @@ body {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 
 .slider-track {
@@ -72,10 +73,11 @@ body {
 }
 
 .slide {
-  min-width: 100%;
+  flex: 0 0 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #090a0d;
+  background-color: var(--image-bg);
 }
 
 .slide img {
@@ -103,19 +105,20 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background-color: rgba(15, 17, 21, 0.72);
+  border: 1px solid var(--border);
+  background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(6px);
   color: var(--text);
   font-size: 1.2rem;
   cursor: pointer;
   display: grid;
   place-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-btn:hover {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: #ffffff;
   transform: translateY(-50%) scale(1.06);
 }
 
@@ -139,7 +142,7 @@ body {
   height: 9px;
   border-radius: 999px;
   border: none;
-  background-color: #374151;
+  background-color: #cbd5e1;
   cursor: pointer;
   transition: width 0.25s ease, background-color 0.25s ease;
 }

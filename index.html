@@ -59,100 +59,14 @@
           </figure>
         </div>
 
-        <button class="nav-btn prev" id="prevBtn" aria-label="Previous image">&#10094;</button>
-        <button class="nav-btn next" id="nextBtn" aria-label="Next image">&#10095;</button>
+        <button type="button" class="nav-btn prev" id="prevBtn" aria-label="Previous image">&#10094;</button>
+        <button type="button" class="nav-btn next" id="nextBtn" aria-label="Next image">&#10095;</button>
       </div>
 
       <div class="dots" id="dots" aria-label="Slide pagination"></div>
     </section>
   </main>
 
-  <script>
-    const track = document.getElementById("sliderTrack");
-    const slides = Array.from(track.children);
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const dotsContainer = document.getElementById("dots");
-    const counter = document.getElementById("counter");
-    const slider = document.querySelector(".slider");
-
-    let currentIndex = 0;
-    let autoPlayTimer = null;
-    let touchStartX = 0;
-
-    // Create pagination dots
-    const dots = slides.map((_, idx) => {
-      const dot = document.createElement("button");
-      dot.className = "dot" + (idx === 0 ? " active" : "");
-      dot.setAttribute("aria-label", `Go to image ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        goToSlide(idx);
-        restartAutoPlay();
-      });
-      dotsContainer.appendChild(dot);
-      return dot;
-    });
-
-    function goToSlide(index) {
-      currentIndex = (index + slides.length) % slides.length;
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-      counter.textContent = `${currentIndex + 1} / ${slides.length}`;
-      dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentIndex));
-    }
-
-    function startAutoPlay() {
-      stopAutoPlay();
-      autoPlayTimer = setInterval(() => goToSlide(currentIndex + 1), 4000);
-    }
-
-    function stopAutoPlay() {
-      if (autoPlayTimer) {
-        clearInterval(autoPlayTimer);
-        autoPlayTimer = null;
-      }
-    }
-
-    function restartAutoPlay() {
-      startAutoPlay();
-    }
-
-    prevBtn.addEventListener("click", () => {
-      goToSlide(currentIndex - 1);
-      restartAutoPlay();
-    });
-
-    nextBtn.addEventListener("click", () => {
-      goToSlide(currentIndex + 1);
-      restartAutoPlay();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        goToSlide(currentIndex - 1);
-        restartAutoPlay();
-      } else if (e.key === "ArrowRight") {
-        goToSlide(currentIndex + 1);
-        restartAutoPlay();
-      }
-    });
-
-    slider.addEventListener("mouseenter", stopAutoPlay);
-    slider.addEventListener("mouseleave", startAutoPlay);
-
-    track.addEventListener("touchstart", (e) => {
-      touchStartX = e.touches[0].clientX;
-      stopAutoPlay();
-    }, { passive: true });
-
-    track.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        goToSlide(diff > 0 ? currentIndex - 1 : currentIndex + 1);
-      }
-      startAutoPlay();
-    }, { passive: true });
-
-    startAutoPlay();
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
